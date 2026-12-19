@@ -57,6 +57,12 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2))
 
+  packages/cli:
+    dependencies:
+      '@bunting/core':
+        specifier: workspace:*
+        version: link:../core
+
   packages/core:
     dependencies:
       '@noble/hashes':

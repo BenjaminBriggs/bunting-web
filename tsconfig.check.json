@@ -15,7 +15,8 @@
 			"@bunting/server": ["./packages/server/src/index.ts"],
 			"@bunting/server/node": ["./packages/server/src/node.ts"],
 			"@bunting/web": ["./packages/web/src/index.ts"],
-			"@bunting/react": ["./packages/react/src/index.ts"]
+			"@bunting/react": ["./packages/react/src/index.ts"],
+			"@bunting/cli": ["./packages/cli/src/index.ts"]
 		}
 	},
 	"include": ["packages/*/test", "vitest.config.ts"]
