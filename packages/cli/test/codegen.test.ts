@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build } from 'esbuild';
 import { describe, expect, it } from 'vitest';
-import { decodeArtifact } from '@bunting/core';
+import { decodeArtifact } from '@sidetable/bunting-core';
 import { loadBundle } from '../../core/test/bundle.js';
 import { CodegenError, generate, identifierFor } from '../src/codegen.js';
 import { fetchConfig } from '../src/fetch-config.js';
@@ -30,7 +30,9 @@ describe('codegen', () => {
 			server: Object.keys(artifact.flags).length,
 			web: browser.length,
 		});
-		expect(files.web).toContain("import type { FlagRef } from '@bunting/web';");
+		expect(files.web).toContain(
+			"import type { FlagRef } from '@sidetable/bunting-web';",
+		);
 		expect(files.web).toContain('"types/fractional_date"');
 		expect(files.web).not.toContain('"cond/app_version_equals"');
 		expect(files.server).toContain('"cond/app_version_equals"');

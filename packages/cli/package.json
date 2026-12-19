@@ -1,5 +1,5 @@
 {
-	"name": "@bunting/cli",
+	"name": "@sidetable/bunting-cli",
 	"version": "0.0.0",
 	"private": true,
 	"description": "Bunting command line: typed flag accessors for server and browser code",
@@ -20,7 +20,7 @@
 		"src"
 	],
 	"dependencies": {
-		"@bunting/core": "workspace:*"
+		"@sidetable/bunting-core": "workspace:*"
 	},
 	"peerDependencies": {},
 	"publishConfig": {

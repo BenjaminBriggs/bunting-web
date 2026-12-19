@@ -1,6 +1,6 @@
 // The React shop page, rendered on the server and hydrated in the browser.
 
-import { useFlag } from '@bunting/react';
+import { useFlag } from '@sidetable/bunting-react';
 import {
 	checkoutBanner,
 	editorBetaEditor,

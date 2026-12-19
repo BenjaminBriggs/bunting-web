@@ -16,12 +16,12 @@ import { chromium, firefox, webkit } from 'playwright-core';
 const ROOT = resolve(import.meta.dirname, '..');
 const OUT = resolve(ROOT, 'dist/e2e');
 const DIST = {
-	'@bunting/core': 'packages/core/dist/index.js',
-	'@bunting/server': 'packages/server/dist/index.js',
-	'@bunting/server/node': 'packages/server/dist/node.js',
-	'@bunting/web': 'packages/web/dist/index.js',
-	'@bunting/react': 'packages/react/dist/index.js',
-	'@bunting/cli': 'packages/cli/dist/index.js',
+	'@sidetable/bunting-core': 'packages/core/dist/index.js',
+	'@sidetable/bunting-server': 'packages/server/dist/index.js',
+	'@sidetable/bunting-server/node': 'packages/server/dist/node.js',
+	'@sidetable/bunting-web': 'packages/web/dist/index.js',
+	'@sidetable/bunting-react': 'packages/react/dist/index.js',
+	'@sidetable/bunting-cli': 'packages/cli/dist/index.js',
 };
 for (const file of Object.values(DIST)) {
 	if (!existsSync(resolve(ROOT, file))) {
@@ -34,7 +34,7 @@ for (const file of Object.values(DIST)) {
 const workspace = {
 	name: 'workspace',
 	setup(b) {
-		b.onResolve({ filter: /^@bunting\// }, (args) => ({
+		b.onResolve({ filter: /^@sidetable\/bunting-/ }, (args) => ({
 			path: resolve(ROOT, DIST[args.path]),
 		}));
 	},
@@ -57,8 +57,12 @@ await build({
 	platform: 'node',
 });
 const { shopConfig } = await import(`${OUT}/shop.mjs`);
-const { decodeArtifact } = await import(resolve(ROOT, DIST['@bunting/core']));
-const { generate } = await import(resolve(ROOT, DIST['@bunting/cli']));
+const { decodeArtifact } = await import(
+	resolve(ROOT, DIST['@sidetable/bunting-core'])
+);
+const { generate } = await import(
+	resolve(ROOT, DIST['@sidetable/bunting-cli'])
+);
 const generated = generate(decodeArtifact(shopConfig()).artifact, {
 	environment: 'production',
 });

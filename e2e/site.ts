@@ -1,5 +1,5 @@
 // A customer's site for the end-to-end run, in Node: a CDN holding the signed
-// config, and an origin that verifies it with @bunting/server. The origin
+// config, and an origin that verifies it with @sidetable/bunting-server. The origin
 // server-renders a plain page and a React page with the handoff, serves a
 // cached static page, mounts the route handler, and has sign-in, sign-out
 // and a consent cookie.
@@ -9,9 +9,12 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
-import { createBuntingServer, type BuntingServerEvent } from '@bunting/server';
-import { sendResponse, toRequest } from '@bunting/server/node';
-import { BuntingProvider } from '@bunting/react';
+import {
+	createBuntingServer,
+	type BuntingServerEvent,
+} from '@sidetable/bunting-server';
+import { sendResponse, toRequest } from '@sidetable/bunting-server/node';
+import { BuntingProvider } from '@sidetable/bunting-react';
 import { checkoutBanner } from './flags.server.js';
 import {
 	APP_IDENTIFIER,

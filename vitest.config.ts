@@ -8,9 +8,9 @@ export default defineConfig({
 	resolve: {
 		// Test the sources, not a stale build.
 		alias: {
-			'@bunting/core': src('core'),
-			'@bunting/web': src('web'),
-			'@bunting/server': src('server'),
+			'@sidetable/bunting-core': src('core'),
+			'@sidetable/bunting-web': src('web'),
+			'@sidetable/bunting-server': src('server'),
 		},
 	},
 	test: {

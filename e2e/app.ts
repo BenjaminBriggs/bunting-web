@@ -2,7 +2,7 @@
 // synchronously from the server's handoff, and refreshes only when the page
 // came without one.
 
-import { Bunting } from '@bunting/web';
+import { Bunting } from '@sidetable/bunting-web';
 import {
 	checkoutBanner,
 	editorBetaEditor,

@@ -34,12 +34,12 @@ const imported = webKeys[0];
 
 const bundles = [
 	{
-		name: '@bunting/web (whole API)',
+		name: '@sidetable/bunting-web (whole API)',
 		entry: `export * from ${JSON.stringify(dist('web'))};`,
 		budget: 2560,
 	},
 	{
-		name: '@bunting/web + @bunting/react (react external)',
+		name: '@sidetable/bunting-web + @sidetable/bunting-react (react external)',
 		entry: `export * from ${JSON.stringify(dist('web'))};\nexport * from ${JSON.stringify(dist('react'))};`,
 		budget: 3072,
 	},
@@ -54,7 +54,7 @@ const bundles = [
 		onlyKey: imported,
 	},
 	{
-		name: '@bunting/server with @bunting/core',
+		name: '@sidetable/bunting-server with @sidetable/bunting-core',
 		entry: `export * from ${JSON.stringify(resolve(ROOT, 'packages/server/dist/index.js'))};`,
 		budget: 12288,
 	},

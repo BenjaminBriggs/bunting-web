@@ -11,12 +11,12 @@
 		"jsx": "react-jsx",
 		"resolveJsonModule": true,
 		"paths": {
-			"@bunting/core": ["./packages/core/src/index.ts"],
-			"@bunting/server": ["./packages/server/src/index.ts"],
-			"@bunting/server/node": ["./packages/server/src/node.ts"],
-			"@bunting/web": ["./packages/web/src/index.ts"],
-			"@bunting/react": ["./packages/react/src/index.ts"],
-			"@bunting/cli": ["./packages/cli/src/index.ts"]
+			"@sidetable/bunting-core": ["./packages/core/src/index.ts"],
+			"@sidetable/bunting-server": ["./packages/server/src/index.ts"],
+			"@sidetable/bunting-server/node": ["./packages/server/src/node.ts"],
+			"@sidetable/bunting-web": ["./packages/web/src/index.ts"],
+			"@sidetable/bunting-react": ["./packages/react/src/index.ts"],
+			"@sidetable/bunting-cli": ["./packages/cli/src/index.ts"]
 		}
 	},
 	"include": ["packages/*/test", "e2e", "vitest.config.ts"]

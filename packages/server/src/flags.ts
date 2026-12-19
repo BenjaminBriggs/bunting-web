@@ -11,12 +11,12 @@ import {
 	type EvaluationInputs,
 	type FlagType,
 	type WireValue,
-} from '@bunting/core';
+} from '@sidetable/bunting-core';
 import { sha256 } from '@noble/hashes/sha2.js';
 
 /**
  * A generated accessor (`bunting codegen`). The same shape as in
- * @bunting/web, so one generated file can serve both.
+ * @sidetable/bunting-web, so one generated file can serve both.
  */
 export interface FlagRef<T> {
 	readonly key: string;

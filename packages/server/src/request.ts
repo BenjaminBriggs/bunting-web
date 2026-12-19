@@ -1,7 +1,7 @@
 // What a server can learn about a browser request: its ID cookie and the
 // context conditions compare against. Fetch API only, so it runs anywhere.
 
-import { isUuid, type EvaluationContext } from '@bunting/core';
+import { isUuid, type EvaluationContext } from '@sidetable/bunting-core';
 
 /** 400 days, the longest lifetime Chrome allows a cookie. */
 export const ID_COOKIE_MAX_AGE = 34_560_000;

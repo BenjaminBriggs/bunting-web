@@ -7,18 +7,18 @@ The web packages for [Bunting](https://benjaminbriggs.github.io/Bunting-Document
 
 ## Packages
 
-| Package           | Runs on                        | Purpose                                                                                                                                                                      |
-| ----------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@bunting/server` | Node, Bun, Deno, edge runtimes | Fetches and verifies the config, evaluates per request, sets the visitor ID cookie, and sends browsers their values in the page (the handoff) or from a route handler        |
-| `@bunting/web`    | Browsers                       | Reads the values the server sent. Synchronous reads, no rules and no crypto                                                                                                  |
-| `@bunting/react`  | Browsers and server rendering  | `BuntingProvider` and `useFlag` for `@bunting/web`                                                                                                                           |
-| `@bunting/cli`    | Node                           | `bunting codegen` writes typed accessors (every flag for the server, web flags for the browser); `bunting fetch-config` downloads and verifies a config for builds and tests |
-| `@bunting/core`   | Anywhere with `crypto.subtle`  | Decoding, signature checks, bucketing, evaluation and the browser document. `@bunting/server` is built on it                                                                 |
+| Package                     | Runs on                        | Purpose                                                                                                                                                                      |
+| --------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@sidetable/bunting-server` | Node, Bun, Deno, edge runtimes | Fetches and verifies the config, evaluates per request, sets the visitor ID cookie, and sends browsers their values in the page (the handoff) or from a route handler        |
+| `@sidetable/bunting-web`    | Browsers                       | Reads the values the server sent. Synchronous reads, no rules and no crypto                                                                                                  |
+| `@sidetable/bunting-react`  | Browsers and server rendering  | `BuntingProvider` and `useFlag` for `@sidetable/bunting-web`                                                                                                                 |
+| `@sidetable/bunting-cli`    | Node                           | `bunting codegen` writes typed accessors (every flag for the server, web flags for the browser); `bunting fetch-config` downloads and verifies a config for builds and tests |
+| `@sidetable/bunting-core`   | Anywhere with `crypto.subtle`  | Decoding, signature checks, bucketing, evaluation and the browser document. `@sidetable/bunting-server` is built on it                                                       |
 
 ## Requirements
 
-- Node 22 or later for `@bunting/server` and `@bunting/cli`; Bun, Deno and Cloudflare Workers also pass the conformance suite
-- React 18 or later for `@bunting/react`
+- Node 22 or later for `@sidetable/bunting-server` and `@sidetable/bunting-cli`; Bun, Deno and Cloudflare Workers also pass the conformance suite
+- React 18 or later for `@sidetable/bunting-react`
 - A deployed [Bunting admin](https://github.com/BenjaminBriggs/Bunting-Admin) with an app, and **Available to web** turned on for each flag browsers may read
 
 ## Quick start
@@ -35,8 +35,8 @@ The web packages for [Bunting](https://benjaminbriggs.github.io/Bunting-Document
 3. **Evaluate on the server.** With Express or Node's `http`:
 
    ```ts
-   import { createBuntingServer } from '@bunting/server';
-   import { middleware, nodeHandler } from '@bunting/server/node';
+   import { createBuntingServer } from '@sidetable/bunting-server';
+   import { middleware, nodeHandler } from '@sidetable/bunting-server/node';
    import bootstrap from './bunting_config.json' with { type: 'json' };
    import { checkoutBanner } from './bunting/flags.server.js';
 
@@ -61,7 +61,7 @@ The web packages for [Bunting](https://benjaminbriggs.github.io/Bunting-Document
 4. **Read in the browser.** Reads are synchronous; the first comes from the handoff in the page:
 
    ```ts
-   import { Bunting } from '@bunting/web';
+   import { Bunting } from '@sidetable/bunting-web';
    import { storeNewPaywall } from './bunting/flags.web.js';
 
    const bunting = new Bunting();

@@ -10,8 +10,8 @@ The first release. It implements the v1 config wire contract and the browser doc
 
 ### Added
 
-- `@bunting/server`: fetches and verifies the signed config and keeps it fresh, evaluates flags per request, sets an HttpOnly visitor ID cookie (with a consent hook), and sends browsers their values in a handoff tag or from a route handler with ETags. Includes adapters for Node's `http` and Express.
-- `@bunting/web`: a browser client that reads the server's values synchronously and refreshes from the route handler. It holds no rules and does no crypto.
-- `@bunting/react`: `BuntingProvider`, `useBunting` and `useFlag`.
-- `@bunting/cli`: `bunting codegen` writes typed accessors, every flag for the server and only flags available to web for the browser; `bunting fetch-config` downloads and verifies a config.
-- `@bunting/core`: decoding, signature checks, bucketing, evaluation, the config fingerprint and the browser document.
+- `@sidetable/bunting-server`: fetches and verifies the signed config and keeps it fresh, evaluates flags per request, sets an HttpOnly visitor ID cookie (with a consent hook), and sends browsers their values in a handoff tag or from a route handler with ETags. Includes adapters for Node's `http` and Express.
+- `@sidetable/bunting-web`: a browser client that reads the server's values synchronously and refreshes from the route handler. It holds no rules and does no crypto.
+- `@sidetable/bunting-react`: `BuntingProvider`, `useBunting` and `useFlag`.
+- `@sidetable/bunting-cli`: `bunting codegen` writes typed accessors, every flag for the server and only flags available to web for the browser; `bunting fetch-config` downloads and verifies a config.
+- `@sidetable/bunting-core`: decoding, signature checks, bucketing, evaluation, the config fingerprint and the browser document.

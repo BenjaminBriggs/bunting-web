@@ -1,5 +1,5 @@
 {
-	"name": "@bunting/core",
+	"name": "@sidetable/bunting-core",
 	"version": "0.0.0",
 	"private": true,
 	"description": "Bunting config decoding, signature checks, evaluation and the browser document, for trusted servers",

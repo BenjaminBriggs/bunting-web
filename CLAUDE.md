@@ -8,14 +8,14 @@ Bunting is a self-hosted feature flag system; this repository holds its web pack
 
 ```
 packages/
-  core/      # @bunting/core: decoder (a port of the admin's reference), JWS check, bucketing,
+  core/      # @sidetable/bunting-core: decoder (a port of the admin's reference), JWS check, bucketing,
              # evaluator, fingerprint, browser document. CONFORMANCE_BUNDLE_VERSION in src/version.ts.
              # test/runner.ts runs the vendored bundle; conformance-{cli,worker}.ts run it outside Vitest.
-  server/    # @bunting/server: BuntingServer (config refresh, per-request evaluation, ID cookie,
+  server/    # @sidetable/bunting-server: BuntingServer (config refresh, per-request evaluation, ID cookie,
              # consent hook, route handler, handoff tag) and ./node adapters for http and Express.
-  web/       # @bunting/web: the browser client. No rules, no crypto, no config.
-  react/     # @bunting/react: BuntingProvider, useBunting, useFlag.
-  cli/       # @bunting/cli: `bunting codegen` and `bunting fetch-config`.
+  web/       # @sidetable/bunting-web: the browser client. No rules, no crypto, no config.
+  react/     # @sidetable/bunting-react: BuntingProvider, useBunting, useFlag.
+  cli/       # @sidetable/bunting-cli: `bunting codegen` and `bunting fetch-config`.
 conformance/ # Vendored from the admin. Never edit by hand.
 e2e/         # A Node site plus Playwright checks in Chromium, Firefox and WebKit.
 scripts/     # conformance.mjs (Node, Bun, Deno, workerd), size.mjs (budgets), vendor-conformance.sh.
@@ -47,7 +47,7 @@ When a change is user-facing (anything someone using or running Bunting could no
 
 ## Key conventions
 
-**Browsers are untrusted.** Nothing reaches a browser except a browser document built on the server from flags marked `browser: true`. Never add rules, test definitions, salts, the config, the signature or crypto to `@bunting/web` or `@bunting/react`, and never let a browser state a custom attribute or its own ID. The e2e run removes `crypto.subtle` from every page to hold this.
+**Browsers are untrusted.** Nothing reaches a browser except a browser document built on the server from flags marked `browser: true`. Never add rules, test definitions, salts, the config, the signature or crypto to `@sidetable/bunting-web` or `@sidetable/bunting-react`, and never let a browser state a custom attribute or its own ID. The e2e run removes `crypto.subtle` from every page to hold this.
 
 **The visitor ID cookie is HttpOnly and server-minted.** Without consent (`mayPersistId`) there is no cookie and no bucketing ID, so the visitor is in no test and only in 100% rollouts.
 
@@ -57,7 +57,7 @@ When a change is user-facing (anything someone using or running Bunting could no
 
 **Synchronous reads.** Flag reads on `RequestFlags` and `Bunting` never return promises. Only `ready()`, `refresh()`, `for()` and `handle()` are async.
 
-**Runtime-neutral server code.** `@bunting/server`'s main entry uses only the Fetch API, Web Crypto and timers, so it runs on Node, Bun, Deno and Workers. Node-only code goes in `./node`.
+**Runtime-neutral server code.** `@sidetable/bunting-server`'s main entry uses only the Fetch API, Web Crypto and timers, so it runs on Node, Bun, Deno and Workers. Node-only code goes in `./node`.
 
 **Libraries don't log.** `no-console` is an error in `packages/{core,server,web,react}/src`; report through return values and `onEvent`.
 

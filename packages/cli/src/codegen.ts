@@ -8,7 +8,7 @@ import type {
 	Environment,
 	FlagType,
 	WireValue,
-} from '@bunting/core';
+} from '@sidetable/bunting-core';
 
 export interface GenerateOptions {
 	/** Which environment's defaults become the fallbacks. */
@@ -132,13 +132,13 @@ export function generate(
 		server: file(
 			artifact,
 			keys,
-			options.serverImport ?? '@bunting/server',
+			options.serverImport ?? '@sidetable/bunting-server',
 			options.environment,
 		),
 		web: file(
 			artifact,
 			webKeys,
-			options.webImport ?? '@bunting/web',
+			options.webImport ?? '@sidetable/bunting-web',
 			options.environment,
 		),
 		counts: { server: keys.length, web: webKeys.length },

@@ -1,4 +1,4 @@
-// @bunting/server evaluates flags on the site's own server, or an edge
+// @sidetable/bunting-server evaluates flags on the site's own server, or an edge
 // function in front of it, and gives each browser only its own values.
 //
 // It fetches config.json and its detached signature from the CDN, verifies
@@ -19,7 +19,7 @@ import {
 	type Environment,
 	type EvaluationContext,
 	type EvaluationInputs,
-} from '@bunting/core';
+} from '@sidetable/bunting-core';
 import { RequestFlags } from './flags.js';
 import {
 	clearIdCookie,
@@ -46,7 +46,7 @@ export type {
 	Evaluation,
 	EvaluationContext,
 	FlagType,
-} from '@bunting/core';
+} from '@sidetable/bunting-core';
 
 type MaybePromise<T> = T | Promise<T>;
 

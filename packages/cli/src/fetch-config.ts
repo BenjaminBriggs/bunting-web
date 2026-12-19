@@ -6,7 +6,7 @@ import {
 	parseBootstrap,
 	verifyDetachedJws,
 	type ConfigArtifact,
-} from '@bunting/core';
+} from '@sidetable/bunting-core';
 
 export interface FetchedConfig {
 	/** The exact bytes of config.json. */

@@ -1,4 +1,4 @@
-// React bindings for @bunting/web. Reads are synchronous and go through
+// React bindings for @sidetable/bunting-web. Reads are synchronous and go through
 // useSyncExternalStore, so a server render and the first client render read
 // the same document and hydration has nothing to correct.
 
@@ -10,7 +10,11 @@ import {
 	useSyncExternalStore,
 	type ReactNode,
 } from 'react';
-import { Bunting, type BrowserDocument, type FlagRef } from '@bunting/web';
+import {
+	Bunting,
+	type BrowserDocument,
+	type FlagRef,
+} from '@sidetable/bunting-web';
 
 const BuntingContext = createContext<Bunting | null>(null);
 
@@ -57,4 +61,4 @@ export function useFlag<T>(flag: FlagRef<T>): T {
 	return useSyncExternalStore(client.subscribe, read, read);
 }
 
-export type { BrowserDocument, FlagRef } from '@bunting/web';
+export type { BrowserDocument, FlagRef } from '@sidetable/bunting-web';

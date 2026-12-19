@@ -2,8 +2,8 @@
 // handoff, and report any hydration mismatch.
 
 import { hydrateRoot } from 'react-dom/client';
-import { Bunting } from '@bunting/web';
-import { BuntingProvider } from '@bunting/react';
+import { Bunting } from '@sidetable/bunting-web';
+import { BuntingProvider } from '@sidetable/bunting-react';
 import { ShopView } from './view.js';
 
 declare global {

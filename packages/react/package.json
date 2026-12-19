@@ -1,8 +1,8 @@
 {
-	"name": "@bunting/react",
+	"name": "@sidetable/bunting-react",
 	"version": "0.0.0",
 	"private": true,
-	"description": "React bindings for @bunting/web",
+	"description": "React bindings for @sidetable/bunting-web",
 	"license": "MIT",
 	"type": "module",
 	"sideEffects": false,
@@ -20,7 +20,7 @@
 		"src"
 	],
 	"dependencies": {
-		"@bunting/web": "workspace:*"
+		"@sidetable/bunting-web": "workspace:*"
 	},
 	"peerDependencies": {
 		"react": ">=18"
