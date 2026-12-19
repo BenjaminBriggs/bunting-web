@@ -45,7 +45,7 @@ jobs:
       - name: Formatting
         run: pnpm run format
 
-  # The same vectors on every runtime @bunting/server supports. Bun and Deno
+  # The same vectors on every runtime @sidetable/bunting-server supports. Bun and Deno
   # run through npx; workerd runs through Miniflare.
   conformance:
     runs-on: ubuntu-latest
