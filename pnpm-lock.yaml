@@ -48,6 +48,15 @@ importers:
         specifier: ^2.5.1
         version: 2.5.1
 
+  packages/server:
+    dependencies:
+      '@bunting/core':
+        specifier: workspace:*
+        version: link:../core
+      '@noble/hashes':
+        specifier: ^2.5.1
+        version: 2.5.1
+
 packages:
 
   '@cloudflare/workerd-darwin-64@1.20261216.1':

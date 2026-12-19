@@ -11,7 +11,9 @@
 		"jsx": "react-jsx",
 		"resolveJsonModule": true,
 		"paths": {
-			"@bunting/core": ["./packages/core/src/index.ts"]
+			"@bunting/core": ["./packages/core/src/index.ts"],
+			"@bunting/server": ["./packages/server/src/index.ts"],
+			"@bunting/server/node": ["./packages/server/src/node.ts"]
 		}
 	},
 	"include": ["packages/*/test", "vitest.config.ts"]
