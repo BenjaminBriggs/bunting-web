@@ -1,0 +1,43 @@
+{
+	"version": "2026-12-19.1",
+	"sets": {
+		"bucketing": {
+			"file": "bucketing.json",
+			"count": 124
+		},
+		"evaluation": {
+			"file": "evaluation.json",
+			"count": 49
+		},
+		"fingerprint": {
+			"file": "fingerprint.json",
+			"count": 3
+		},
+		"signature": {
+			"file": "signature.json",
+			"count": 5
+		},
+		"bootstrap": {
+			"file": "bootstrap.json",
+			"count": 4
+		},
+		"decoding": {
+			"file": "decoding.json",
+			"count": 7
+		},
+		"empty_fields": {
+			"file": "empty_fields.json",
+			"count": 64
+		}
+	},
+	"server_sets": {
+		"absent_fields": {
+			"file": "absent_fields.json",
+			"count": 62
+		},
+		"browser_document": {
+			"file": "browser_document.json",
+			"count": 10
+		}
+	}
+}

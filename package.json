@@ -1,0 +1,36 @@
+{
+	"name": "bunting-sdk-web",
+	"private": true,
+	"description": "Bunting web SDK: server evaluation, browser client, React bindings and codegen",
+	"license": "MIT",
+	"type": "module",
+	"packageManager": "pnpm@11.7.0",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"build": "tsc -b packages/core",
+		"clean": "rm -rf packages/*/dist packages/*/*.tsbuildinfo dist",
+		"typecheck": "pnpm run build && tsc -p tsconfig.check.json",
+		"test": "pnpm run build && vitest run",
+		"test:watch": "vitest",
+		"conformance": "node scripts/conformance.mjs",
+		"conformance:workerd": "node scripts/conformance.mjs workerd",
+		"lint": "eslint .",
+		"format": "prettier --check .",
+		"format:write": "prettier --write ."
+	},
+	"devDependencies": {
+		"@eslint/js": "^9.39.5",
+		"@types/node": "^26.6.12",
+		"ajv": "^8.20.0",
+		"esbuild": "^0.28.2",
+		"eslint": "^9.39.5",
+		"globals": "^17.15.0",
+		"miniflare": "^5.20261216.0",
+		"prettier": "^3.10.3",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.76.0",
+		"vitest": "^5.1.2"
+	}
+}
