@@ -65,7 +65,7 @@ importers:
 
   packages/react:
     dependencies:
-      '@bunting/web':
+      '@sidetable/bunting-web':
         specifier: workspace:*
         version: link:../web
       react:
@@ -74,12 +74,12 @@ importers:
 
   packages/server:
     dependencies:
-      '@bunting/core':
-        specifier: workspace:*
-        version: link:../core
       '@noble/hashes':
         specifier: ^2.5.1
         version: 2.5.1
+      '@sidetable/bunting-core':
+        specifier: workspace:*
+        version: link:../core
 
   packages/web: {}
 
