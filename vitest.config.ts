@@ -9,6 +9,7 @@ export default defineConfig({
 		// Test the sources, not a stale build.
 		alias: {
 			'@sidetable/bunting-core': src('core'),
+			'@sidetable/bunting-web': src('web'),
 			'@sidetable/bunting-server': src('server'),
 		},
 	},
