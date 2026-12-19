@@ -1,5 +1,86 @@
 # Bunting Web SDK
 
-Feature flags for websites, from [Bunting](https://benjaminbriggs.github.io/Bunting-Documentation/latest/). A server you run evaluates each visitor's flags from the signed config, and the browser receives only its own values, never the rules.
+The web packages for [Bunting](https://benjaminbriggs.github.io/Bunting-Documentation/), a self-hosted, open-source feature flag and rollout system. Your server downloads the signed config, verifies it and evaluates flags for each request. Browsers get only the values your server chose for them, for the flags you made available to web, and never see rules, test definitions or other flags.
 
-This repository is being set up: the SDK arrives in a stack of pull requests, starting with `@bunting/core`.
+> [!NOTE]
+> Pre-release. The packages aren't on npm yet.
+
+## Packages
+
+| Package           | Runs on                        | Purpose                                                                                                                                                                      |
+| ----------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@bunting/server` | Node, Bun, Deno, edge runtimes | Fetches and verifies the config, evaluates per request, sets the visitor ID cookie, and sends browsers their values in the page (the handoff) or from a route handler        |
+| `@bunting/web`    | Browsers                       | Reads the values the server sent. Synchronous reads, no rules and no crypto                                                                                                  |
+| `@bunting/react`  | Browsers and server rendering  | `BuntingProvider` and `useFlag` for `@bunting/web`                                                                                                                           |
+| `@bunting/cli`    | Node                           | `bunting codegen` writes typed accessors (every flag for the server, web flags for the browser); `bunting fetch-config` downloads and verifies a config for builds and tests |
+| `@bunting/core`   | Anywhere with `crypto.subtle`  | Decoding, signature checks, bucketing, evaluation and the browser document. `@bunting/server` is built on it                                                                 |
+
+## Requirements
+
+- Node 22 or later for `@bunting/server` and `@bunting/cli`; Bun, Deno and Cloudflare Workers also pass the conformance suite
+- React 18 or later for `@bunting/react`
+- A deployed [Bunting admin](https://github.com/BenjaminBriggs/Bunting-Admin) with an app, and **Available to web** turned on for each flag browsers may read
+
+## Quick start
+
+1. **Get the bootstrap file.** In the dashboard, open your app's **Settings → SDK Integration** tab and download `bunting_config.json`. It holds your config URL and public signing keys.
+
+2. **Generate typed accessors** from a verified config:
+
+   ```bash
+   npx bunting fetch-config --bootstrap bunting_config.json --out bunting/config.json
+   npx bunting codegen --config bunting/config.json --out-dir src/bunting
+   ```
+
+3. **Evaluate on the server.** With Express or Node's `http`:
+
+   ```ts
+   import { createBuntingServer } from '@bunting/server';
+   import { middleware, nodeHandler } from '@bunting/server/node';
+   import bootstrap from './bunting_config.json' with { type: 'json' };
+   import { checkoutBanner } from './bunting/flags.server.js';
+
+   const bunting = createBuntingServer({
+   	bootstrap,
+   	environment: 'production',
+   });
+   await bunting.ready();
+
+   app.get('/api/bunting', nodeHandler(bunting));
+   app.use(middleware(bunting));
+   app.get('/', (req, res) => {
+   	const flags = res.locals.bunting;
+   	res.send(
+   		`<p>${escapeHtml(flags.get(checkoutBanner))}</p>${flags.handoffTag()}`,
+   	);
+   });
+   ```
+
+   Frameworks built on the Fetch API call `await bunting.for(request)` and add `flags.setCookie` to the response.
+
+4. **Read in the browser.** Reads are synchronous; the first comes from the handoff in the page:
+
+   ```ts
+   import { Bunting } from '@bunting/web';
+   import { storeNewPaywall } from './bunting/flags.web.js';
+
+   const bunting = new Bunting();
+   if (bunting.get(storeNewPaywall)) showNewPaywall();
+
+   // After sign-in or a settings change, ask the server again.
+   await bunting.refresh();
+   ```
+
+   With React, wrap the app in `<BuntingProvider>` and call `useFlag(storeNewPaywall)`.
+
+## Documentation
+
+- [Browser Document](https://benjaminbriggs.github.io/Bunting-Documentation/latest/reference/browser-document/): what the server sends and how a reader treats it
+- [Config Artifact](https://benjaminbriggs.github.io/Bunting-Documentation/latest/reference/config-artifact/): the signed config the server evaluates
+- [Concepts](https://benjaminbriggs.github.io/Bunting-Documentation/latest/concepts/) and [Troubleshooting](https://benjaminbriggs.github.io/Bunting-Documentation/latest/reference/troubleshooting/)
+
+In this repo: [`CHANGELOG.md`](CHANGELOG.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
