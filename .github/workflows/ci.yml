@@ -45,6 +45,9 @@ jobs:
       - name: Formatting
         run: pnpm run format
 
+      - name: Bundle sizes
+        run: pnpm run size
+
   # The same vectors on every runtime @sidetable/bunting-server supports. Bun and Deno
   # run through npx; workerd runs through Miniflare.
   conformance:
@@ -71,3 +74,31 @@ jobs:
 
       - name: Conformance on Node, Bun, Deno and workerd
         run: pnpm run conformance
+
+  e2e:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Use Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install browsers
+        run: pnpm exec playwright-core install --with-deps chromium-headless-shell firefox webkit
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Chromium, Firefox and WebKit
+        run: pnpm run e2e
