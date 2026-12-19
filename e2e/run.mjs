@@ -215,13 +215,18 @@ async function runChecks(browser, check) {
 	);
 	const id = await idCookie(context);
 	const days = id ? Math.round((id.expires - Date.now() / 1000) / 86400) : 0;
+	// The server asks for 400 days. A browser may keep the cookie for less:
+	// WebKit on Linux caps cookie lifetimes at 365 days.
+	const setCookie = (await response.headerValue('set-cookie')) ?? '';
 	failed += check(
-		!!id &&
+		/(^|\n)bunting_id=[^\n]*Max-Age=34560000/.test(setCookie) &&
+			!!id &&
 			id.httpOnly &&
 			id.sameSite === 'Lax' &&
 			/^[0-9A-F-]{36}$/.test(id.value) &&
-			days === 400,
-		`the server set bunting_id (HttpOnly, SameSite ${id?.sameSite}, ${days} days)`,
+			days >= 365 &&
+			days <= 400,
+		`the server set bunting_id for 400 days (stored: HttpOnly, SameSite ${id?.sameSite}, ${days} days)`,
 	);
 	failed += check(
 		r.initial.tagline === site.hostileTagline &&
