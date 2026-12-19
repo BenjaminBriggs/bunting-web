@@ -1,0 +1,35 @@
+{
+	"name": "@sidetable/bunting-core",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Bunting config decoding, signature checks, evaluation and the browser document, for trusted servers",
+	"license": "MIT",
+	"type": "module",
+	"sideEffects": false,
+	"engines": {
+		"node": ">=22"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"src"
+	],
+	"dependencies": {
+		"@noble/hashes": "^2.5.1"
+	},
+	"peerDependencies": {},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/BenjaminBriggs/bunting-web.git",
+		"directory": "packages/core"
+	}
+}
