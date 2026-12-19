@@ -8,8 +8,8 @@ export default defineConfig({
 	resolve: {
 		// Test the sources, not a stale build.
 		alias: {
-			'@bunting/core': src('core'),
-			'@bunting/server': src('server'),
+			'@sidetable/bunting-core': src('core'),
+			'@sidetable/bunting-server': src('server'),
 		},
 	},
 	test: {
