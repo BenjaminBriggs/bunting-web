@@ -107,9 +107,10 @@ for (const b of bundles) {
 }
 
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`.padStart(8);
+const width = Math.max(...rows.map((r) => r.name.length));
 for (const r of rows) {
 	console.log(
-		`${r.problems.length ? 'FAIL' : 'pass'}  ${r.name.padEnd(48)} min ${kb(r.min)}  gzip ${kb(r.gzip)}  brotli ${kb(r.brotli)} / ${kb(r.budget)}` +
+		`${r.problems.length ? 'FAIL' : 'pass'}  ${r.name.padEnd(width)} min ${kb(r.min)}  gzip ${kb(r.gzip)}  brotli ${kb(r.brotli)} / ${kb(r.budget)}` +
 			(r.problems.length ? `\n      ${r.problems.join('; ')}` : ''),
 	);
 }

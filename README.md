@@ -23,16 +23,25 @@ The web packages for [Bunting](https://benjaminbriggs.github.io/Bunting-Document
 
 ## Quick start
 
-1. **Get the bootstrap file.** In the dashboard, open your app's **Settings → SDK Integration** tab and download `bunting_config.json`. It holds your config URL and public signing keys.
+1. **Install the packages.** The CLI is a development dependency:
 
-2. **Generate typed accessors** from a verified config:
+   ```bash
+   npm install @sidetable/bunting-server @sidetable/bunting-web
+   npm install --save-dev @sidetable/bunting-cli
+   ```
+
+   Add `@sidetable/bunting-react` for React. Install the CLI before running `npx bunting`: without it, npx looks for an unrelated npm package called `bunting`.
+
+2. **Get the bootstrap file.** In the dashboard, open your app's **Settings → SDK Integration** tab and download `bunting_config.json`. It holds your config URL and public signing keys.
+
+3. **Generate typed accessors** from a verified config:
 
    ```bash
    npx bunting fetch-config --bootstrap bunting_config.json --out bunting/config.json
    npx bunting codegen --config bunting/config.json --out-dir src/bunting
    ```
 
-3. **Evaluate on the server.** With Express or Node's `http`:
+4. **Evaluate on the server.** With Express or Node's `http`:
 
    ```ts
    import { createBuntingServer } from '@sidetable/bunting-server';
@@ -58,7 +67,7 @@ The web packages for [Bunting](https://benjaminbriggs.github.io/Bunting-Document
 
    Frameworks built on the Fetch API call `await bunting.for(request)` and add `flags.setCookie` to the response.
 
-4. **Read in the browser.** Reads are synchronous; the first comes from the handoff in the page:
+5. **Read in the browser.** Reads are synchronous; the first comes from the handoff in the page:
 
    ```ts
    import { Bunting } from '@sidetable/bunting-web';
