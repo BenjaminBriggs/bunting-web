@@ -7,7 +7,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { decodeArtifact, type Environment } from '@bunting/core';
+import { decodeArtifact, type Environment } from '@sidetable/bunting-core';
 import { generate } from './codegen.js';
 import { fetchConfig } from './fetch-config.js';
 

@@ -1,4 +1,4 @@
-// @bunting/web reads the flag values the site's own server evaluated for this
+// @sidetable/bunting-web reads the flag values the site's own server evaluated for this
 // browser. It has no config, no rules, no evaluator and no crypto: the
 // server sends a browser document, either in the page (the handoff) or from
 // its route handler, and every read is synchronous.

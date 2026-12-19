@@ -400,7 +400,7 @@ export async function runConformance(
 			}
 		}
 		result.note =
-			'consumer_cases run in @bunting/web; the schema is checked under Vitest';
+			'consumer_cases run in @sidetable/bunting-web; the schema is checked under Vitest';
 	}
 
 	return results;

@@ -3,7 +3,11 @@ import { act, createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import { Bunting, createTestBunting, type FlagRef } from '@bunting/web';
+import {
+	Bunting,
+	createTestBunting,
+	type FlagRef,
+} from '@sidetable/bunting-web';
 import { BuntingProvider, useFlag } from '../src/index.js';
 
 // Tell React this is a test environment that supports act().
@@ -29,7 +33,7 @@ const doc = (value: string) => ({
 	flags: { 'web/banner': { type: 'string' as const, value } },
 });
 
-describe('@bunting/react', () => {
+describe('@sidetable/bunting-react', () => {
 	it('renders the same value on the server and in the first client render', () => {
 		const html = renderToString(
 			createElement(
